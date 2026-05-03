@@ -1,5 +1,50 @@
+import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { RippleButton } from "@/components/ui/ripple-button";
+
+function ScrambleText({ text, delay, className }: { text: string; delay: number; className?: string }) {
+  const [display, setDisplay] = useState("");
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%";
+
+  useEffect(() => {
+    let timeout: NodeJS.Timeout;
+    let interval: NodeJS.Timeout;
+
+    timeout = setTimeout(() => {
+      let iteration = 0;
+      const maxIterations = 16; // 800ms / 50ms
+
+      interval = setInterval(() => {
+        setDisplay((prev) => {
+          return text
+            .split("")
+            .map((char, index) => {
+              if (char === " ") return " ";
+              if (index < (iteration / maxIterations) * text.length) {
+                return text[index];
+              }
+              return chars[Math.floor(Math.random() * chars.length)];
+            })
+            .join("");
+        });
+
+        if (iteration >= maxIterations) {
+          clearInterval(interval);
+          setDisplay(text);
+        }
+        iteration += 1;
+      }, 50);
+    }, delay);
+
+    return () => {
+      clearTimeout(timeout);
+      clearInterval(interval);
+    };
+  }, [text, delay]);
+
+  return <span className={className}>{display}</span>;
+}
 
 export function Hero() {
   const { scrollY } = useScroll();
@@ -20,6 +65,17 @@ export function Hero() {
 
   const headline = "Building the future, one line at a time";
   const words = headline.split(" ");
+  
+  const getDelayForGradientWord = (word: string) => {
+    const map: Record<string, number> = {
+      "one": 1200,
+      "line": 1400,
+      "at": 1600,
+      "a": 1700,
+      "time": 1800
+    };
+    return map[word];
+  };
 
   return (
     <section 
@@ -87,17 +143,24 @@ export function Hero() {
           
           <h1 className="text-5xl md:text-7xl lg:text-[90px] leading-[1.05] font-bold text-foreground max-w-4xl relative">
             <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
-              {words.map((word, i) => (
-                <motion.span
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3 + i * 0.1, duration: 0.6, ease: "easeOut" }}
-                  className={word === "one" || word === "line" || word === "at" || word === "a" || word === "time" ? "text-transparent bg-clip-text bg-gradient-to-r from-primary to-[#EC4899]" : ""}
-                >
-                  {word}
-                </motion.span>
-              ))}
+              {words.map((word, i) => {
+                const isGradient = ["one", "line", "at", "a", "time"].includes(word);
+                return (
+                  <motion.span
+                    key={i}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3 + i * 0.1, duration: 0.6, ease: "easeOut" }}
+                    className={isGradient ? "text-transparent bg-clip-text bg-gradient-to-r from-primary to-[#EC4899]" : ""}
+                  >
+                    {isGradient ? (
+                      <ScrambleText text={word} delay={getDelayForGradientWord(word)} />
+                    ) : (
+                      word
+                    )}
+                  </motion.span>
+                );
+              })}
             </div>
             
             {/* Animated underline */}
@@ -137,14 +200,18 @@ export function Hero() {
             transition={{ delay: 1.2, duration: 0.8 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-8 w-full"
           >
-            <Button size="lg" className="rounded-full px-8 py-6 text-lg w-full sm:w-auto hover:scale-105 transition-transform animate-pulse-glow border border-primary/50" asChild>
-              <a href="#projects">View Work</a>
-            </Button>
+            <RippleButton asChild className="rounded-full">
+              <Button size="lg" className="rounded-full px-8 py-6 text-lg w-full sm:w-auto hover:scale-105 transition-transform animate-pulse-glow border border-primary/50" asChild>
+                <a href="#projects">View Work</a>
+              </Button>
+            </RippleButton>
             <div className="relative group w-full sm:w-auto rounded-full">
               <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-accent rounded-full opacity-0 group-hover:opacity-100 transition-opacity blur-sm duration-500"></div>
-              <Button size="lg" variant="outline" className="relative rounded-full px-8 py-6 text-lg w-full bg-background border-white/10 hover:bg-background/80 transition-all z-10" asChild>
-                <a href="#contact">Contact Me</a>
-              </Button>
+              <RippleButton asChild className="rounded-full relative z-10 w-full">
+                <Button size="lg" variant="outline" className="rounded-full px-8 py-6 text-lg w-full bg-background border-white/10 hover:bg-background/80 transition-all" asChild>
+                  <a href="#contact">Contact Me</a>
+                </Button>
+              </RippleButton>
             </div>
           </motion.div>
         </motion.div>
