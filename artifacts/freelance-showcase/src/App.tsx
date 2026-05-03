@@ -17,7 +17,6 @@ import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { SectionDivider } from "@/components/SectionDivider";
-import { SideNav } from "@/components/SideNav";
 
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring, useScroll, AnimatePresence } from "framer-motion";
@@ -122,7 +121,6 @@ function Portfolio() {
       <NavFlash flashKey={flashKey} />
       <CursorSpotlight />
       <ScrollProgress />
-      <SideNav />
       <Nav triggerFlash={triggerFlash} />
       <main>
         <Hero />
