@@ -9,7 +9,7 @@ function Counter({ from, to, duration = 2 }: { from: number, to: number, duratio
 
   useEffect(() => {
     if (inView) {
-      let start = null;
+      let start: number | null = null;
       const step = (timestamp: number) => {
         if (!start) start = timestamp;
         const progress = Math.min((timestamp - start) / (duration * 1000), 1);
@@ -25,15 +25,15 @@ function Counter({ from, to, duration = 2 }: { from: number, to: number, duratio
   return <span ref={ref}>{count}</span>;
 }
 
-export function About() {
-  const skillChips = [
-    { label: "React", top: "10%", left: "-5%" },
-    { label: "TypeScript", top: "20%", right: "-10%" },
-    { label: "Node.js", bottom: "25%", left: "-15%" },
-    { label: "UI/UX", bottom: "10%", right: "-5%" },
-    { label: "WebGL", top: "-5%", left: "40%" },
-  ];
+const skillChips = [
+  { label: "React",      style: { top: "4%",   left: "8px"  } },
+  { label: "TypeScript", style: { top: "22%",  right: "8px" } },
+  { label: "Node.js",    style: { bottom: "28%", left: "8px" } },
+  { label: "UI/UX",     style: { bottom: "6%", right: "8px" } },
+  { label: "WebGL",     style: { top: "-18px", left: "50%", transform: "translateX(-50%)" } },
+];
 
+export function About() {
   return (
     <section id="about" className="py-32 bg-card relative overflow-hidden">
       {/* Large ambient glows */}
@@ -48,39 +48,42 @@ export function About() {
             viewport={{ once: true }}
             className="relative"
           >
-            <div className="aspect-square rounded-[40px] overflow-hidden relative max-w-[450px] mx-auto lg:mx-0 p-3">
-              {/* Rotating conic gradient border */}
-              <div className="absolute inset-0 rounded-[40px] animate-[spin-slow_10s_linear_infinite]" style={{
-                background: 'conic-gradient(from 0deg, #8B5CF6, #F59E0B, #EC4899, #8B5CF6)'
-              }} />
-              
-              <div className="absolute inset-1 bg-background rounded-[36px]" />
-              
-              <div className="relative w-full h-full rounded-[32px] overflow-hidden bg-background">
-                <img 
-                  src="/avatar.png" 
-                  alt="Professional Avatar" 
-                  className="w-full h-full object-cover grayscale mix-blend-luminosity opacity-80 hover:grayscale-0 hover:mix-blend-normal hover:opacity-100 transition-all duration-700"
-                />
-              </div>
-            </div>
-
-            {/* Floating Skill Chips (Desktop) */}
-            <div className="hidden md:block absolute inset-0 pointer-events-none">
+            {/* Skill chips — positioned relative to this wrapper, with enough padding so they're visible */}
+            <div className="relative max-w-[450px] mx-auto lg:mx-0 pt-8 pb-8">
+              {/* Floating skill chips */}
               {skillChips.map((chip, i) => (
                 <motion.div
                   key={chip.label}
-                  className="absolute bg-background/80 backdrop-blur-md border border-white/10 text-foreground px-4 py-2 rounded-full text-sm font-medium shadow-xl whitespace-nowrap"
-                  style={{ top: chip.top, bottom: chip.bottom, left: chip.left, right: chip.right }}
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 3 + i, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute z-20 bg-background/90 backdrop-blur-md border border-primary/30 text-foreground px-4 py-2 rounded-full text-sm font-semibold shadow-[0_0_16px_rgba(139,92,246,0.25)] whitespace-nowrap"
+                  style={chip.style}
+                  animate={{ y: [0, -8, 0] }}
+                  transition={{ duration: 3 + i * 0.7, repeat: Infinity, ease: "easeInOut", delay: i * 0.4 }}
                 >
-                  {chip.label}
+                  <span className="text-primary mr-1.5">◆</span>{chip.label}
                 </motion.div>
               ))}
+
+              {/* Avatar with rotating gradient border */}
+              <div className="aspect-square rounded-[40px] overflow-hidden relative p-3">
+                <div
+                  className="absolute inset-0 rounded-[40px]"
+                  style={{
+                    background: "conic-gradient(from 0deg, #8B5CF6, #F59E0B, #EC4899, #8B5CF6)",
+                    animation: "spin 10s linear infinite",
+                  }}
+                />
+                <div className="absolute inset-1 bg-background rounded-[36px]" />
+                <div className="relative w-full h-full rounded-[32px] overflow-hidden bg-background">
+                  <img
+                    src="/avatar.png"
+                    alt="Professional Avatar"
+                    className="w-full h-full object-cover grayscale mix-blend-luminosity opacity-80 hover:grayscale-0 hover:mix-blend-normal hover:opacity-100 transition-all duration-700"
+                  />
+                </div>
+              </div>
             </div>
           </motion.div>
-          
+
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -90,45 +93,47 @@ export function About() {
             <div>
               <h2 className="text-4xl md:text-6xl font-bold mb-6 section-heading-accent">The Engineer</h2>
             </div>
-            
+
             <p className="text-xl md:text-2xl text-muted-foreground font-light leading-relaxed">
               I am a multidisciplinary engineer and designer specializing in high-performance digital products. My approach merges rigorous software architecture with aerospace-inspired aesthetics to create applications that don't just function—<span className="text-primary font-medium">they perform.</span>
             </p>
-            
+
             <div className="relative">
+              {/* Mobile: horizontal scroll */}
               <div className="md:hidden flex overflow-x-auto snap-x snap-mandatory gap-8 pt-10 border-t border-white/5 pb-8 hide-scrollbar">
                 {[
                   { value: 5, label: "Years Exp" },
                   { value: 50, label: "Projects" },
-                  { value: 30, label: "Clients" }
+                  { value: 30, label: "Clients" },
                 ].map((stat, i) => (
                   <div key={i} className="snap-start shrink-0 min-w-[150px]">
-                    <div className="text-5xl font-display font-bold text-foreground mb-2"><Counter from={0} to={stat.value} duration={1.5} />+</div>
+                    <div className="text-5xl font-bold text-foreground mb-2"><Counter from={0} to={stat.value} duration={1.5} />+</div>
                     <div className="text-sm text-primary uppercase tracking-widest font-bold">{stat.label}</div>
                   </div>
                 ))}
               </div>
-              
+
+              {/* Desktop: 3-column grid with animated divider */}
               <div className="hidden md:grid grid-cols-3 gap-8 pt-10 border-t border-white/5 relative">
-                <motion.div 
+                <motion.div
                   className="absolute top-[10px] left-0 right-0 h-px bg-gradient-to-r from-primary to-accent origin-left"
                   initial={{ scaleX: 0 }}
                   whileInView={{ scaleX: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 1.5, delay: 0.5, ease: "easeOut" }}
                 />
-                <div>
-                  <div className="text-6xl font-display font-bold text-foreground mb-2 pt-4"><Counter from={0} to={5} duration={1.5} />+</div>
-                  <div className="text-sm text-primary uppercase tracking-widest font-bold">Years Exp</div>
-                </div>
-                <div>
-                  <div className="text-6xl font-display font-bold text-foreground mb-2 pt-4"><Counter from={0} to={50} duration={2} />+</div>
-                  <div className="text-sm text-primary uppercase tracking-widest font-bold">Projects</div>
-                </div>
-                <div>
-                  <div className="text-6xl font-display font-bold text-foreground mb-2 pt-4"><Counter from={0} to={30} duration={2} />+</div>
-                  <div className="text-sm text-primary uppercase tracking-widest font-bold">Clients</div>
-                </div>
+                {[
+                  { value: 5, label: "Years Exp", duration: 1.5 },
+                  { value: 50, label: "Projects", duration: 2 },
+                  { value: 30, label: "Clients", duration: 2 },
+                ].map((stat, i) => (
+                  <div key={i}>
+                    <div className="text-6xl font-bold text-foreground mb-2 pt-4">
+                      <Counter from={0} to={stat.value} duration={stat.duration} />+
+                    </div>
+                    <div className="text-sm text-primary uppercase tracking-widest font-bold">{stat.label}</div>
+                  </div>
+                ))}
               </div>
             </div>
           </motion.div>
