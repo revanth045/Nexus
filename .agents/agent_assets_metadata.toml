@@ -1,0 +1,50 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "tcPafWG7RBwEdOGzB9GCL"
+uri = "file://artifacts/freelance-showcase/public/hero-bg.png"
+type = "image"
+title = "Dark cinematic tech abstract scene"
+
+[[generated]]
+id = "efM0PCc91t-GIp7pIuc0B"
+uri = "file://artifacts/freelance-showcase/public/project-1.png"
+type = "image"
+title = "Project 1 thumbnail"
+
+[[generated]]
+id = "LLAwfGkcUtxbWvvPh8qj6"
+uri = "file://artifacts/freelance-showcase/public/project-2.png"
+type = "image"
+title = "Project 2 thumbnail"
+
+[[generated]]
+id = "iuEG5mrjxiHv3FEv8utXz"
+uri = "file://artifacts/freelance-showcase/public/project-3.png"
+type = "image"
+title = "Project 3 thumbnail"
+
+[[generated]]
+id = "k_Am9wM1Azf_aqqpEgdJ6"
+uri = "file://artifacts/freelance-showcase/public/project-4.png"
+type = "image"
+title = "Project 4 thumbnail"
+
+[[generated]]
+id = "_z5qC-vWaxaPfKUlICDVJ"
+uri = "file://artifacts/freelance-showcase/public/project-5.png"
+type = "image"
+title = "Project 5 thumbnail"
+
+[[generated]]
+id = "jo6WZpkxeTvcgKN3XpojX"
+uri = "file://artifacts/freelance-showcase/public/project-6.png"
+type = "image"
+title = "Project 6 thumbnail"
+
+[[generated]]
+id = "tQXqghDMxm0EOHNluDCkA"
+uri = "file://artifacts/freelance-showcase/public/avatar.png"
+type = "image"
+title = "Professional freelancer portrait"
