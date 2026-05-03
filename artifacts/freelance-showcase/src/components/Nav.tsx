@@ -12,7 +12,7 @@ export function Nav() {
     setIsScrolled(latest > 50);
   });
 
-  const navLinks = ["Services", "Projects", "Testimonials", "About"];
+  const navLinks = ["Services", "Process", "Projects", "Tech", "Testimonials", "Insights", "About"];
 
   return (
     <header 

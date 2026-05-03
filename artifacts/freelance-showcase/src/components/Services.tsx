@@ -66,14 +66,15 @@ export function Services() {
           </motion.div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8" style={{ perspective: 1000 }}>
           {services.map((service, index) => (
             <motion.div
               key={service.title}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 40, rotateX: 15 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.15, duration: 0.6, ease: "easeOut" }}
+              transition={{ delay: index * 0.15, duration: 0.8, ease: "easeOut" }}
+              style={{ transformOrigin: "top" }}
               className="relative group bg-card p-10 rounded-[32px] border border-white/5 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(139,92,246,0.3)] overflow-hidden"
             >
               {/* Gradient Top Border on hover */}

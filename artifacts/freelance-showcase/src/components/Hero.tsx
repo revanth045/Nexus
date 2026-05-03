@@ -1,7 +1,12 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
 
 export function Hero() {
+  const { scrollY } = useScroll();
+  const particleY = useTransform(scrollY, [0, 1000], [0, 300]);
+  const glow1Y = useTransform(scrollY, [0, 1000], ["-50%", "0%"]);
+  const glow2Y = useTransform(scrollY, [0, 1000], ["-50%", "20%"]);
+
   // Generate random particles
   const particles = Array.from({ length: 25 }).map((_, i) => ({
     id: i,
@@ -22,7 +27,7 @@ export function Hero() {
       className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 bg-grid-pattern"
     >
       {/* Animated Particles */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+      <motion.div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" style={{ y: particleY }}>
         {particles.map((p) => (
           <motion.div
             key={p.id}
@@ -48,11 +53,17 @@ export function Hero() {
             }}
           />
         ))}
-      </div>
+      </motion.div>
 
       {/* Massive radial gradients */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-primary/20 rounded-full blur-[120px] pointer-events-none z-0" />
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 translate-x-1/2 w-[600px] h-[600px] bg-accent/20 rounded-full blur-[100px] pointer-events-none z-0" />
+      <motion.div 
+        className="absolute top-1/2 left-1/4 -translate-x-1/2 w-[800px] h-[800px] bg-primary/20 rounded-full blur-[120px] pointer-events-none z-0" 
+        style={{ y: glow1Y }}
+      />
+      <motion.div 
+        className="absolute top-1/2 right-1/4 translate-x-1/2 w-[600px] h-[600px] bg-accent/20 rounded-full blur-[100px] pointer-events-none z-0" 
+        style={{ y: glow2Y }}
+      />
 
       {/* Overlay Gradient */}
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-background/40 via-background/60 to-background" />

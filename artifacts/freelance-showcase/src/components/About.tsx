@@ -95,18 +95,40 @@ export function About() {
               I am a multidisciplinary engineer and designer specializing in high-performance digital products. My approach merges rigorous software architecture with aerospace-inspired aesthetics to create applications that don't just function—<span className="text-primary font-medium">they perform.</span>
             </p>
             
-            <div className="grid grid-cols-3 gap-8 pt-10 border-t border-white/5">
-              <div>
-                <div className="text-5xl lg:text-6xl font-display font-bold text-foreground mb-2"><Counter from={0} to={5} duration={1.5} />+</div>
-                <div className="text-sm text-primary uppercase tracking-widest font-bold">Years Exp</div>
+            <div className="relative">
+              <div className="md:hidden flex overflow-x-auto snap-x snap-mandatory gap-8 pt-10 border-t border-white/5 pb-8 hide-scrollbar">
+                {[
+                  { value: 5, label: "Years Exp" },
+                  { value: 50, label: "Projects" },
+                  { value: 30, label: "Clients" }
+                ].map((stat, i) => (
+                  <div key={i} className="snap-start shrink-0 min-w-[150px]">
+                    <div className="text-5xl font-display font-bold text-foreground mb-2"><Counter from={0} to={stat.value} duration={1.5} />+</div>
+                    <div className="text-sm text-primary uppercase tracking-widest font-bold">{stat.label}</div>
+                  </div>
+                ))}
               </div>
-              <div>
-                <div className="text-5xl lg:text-6xl font-display font-bold text-foreground mb-2"><Counter from={0} to={50} duration={2} />+</div>
-                <div className="text-sm text-primary uppercase tracking-widest font-bold">Projects</div>
-              </div>
-              <div>
-                <div className="text-5xl lg:text-6xl font-display font-bold text-foreground mb-2"><Counter from={0} to={30} duration={2} />+</div>
-                <div className="text-sm text-primary uppercase tracking-widest font-bold">Clients</div>
+              
+              <div className="hidden md:grid grid-cols-3 gap-8 pt-10 border-t border-white/5 relative">
+                <motion.div 
+                  className="absolute top-[10px] left-0 right-0 h-px bg-gradient-to-r from-primary to-accent origin-left"
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.5, delay: 0.5, ease: "easeOut" }}
+                />
+                <div>
+                  <div className="text-6xl font-display font-bold text-foreground mb-2 pt-4"><Counter from={0} to={5} duration={1.5} />+</div>
+                  <div className="text-sm text-primary uppercase tracking-widest font-bold">Years Exp</div>
+                </div>
+                <div>
+                  <div className="text-6xl font-display font-bold text-foreground mb-2 pt-4"><Counter from={0} to={50} duration={2} />+</div>
+                  <div className="text-sm text-primary uppercase tracking-widest font-bold">Projects</div>
+                </div>
+                <div>
+                  <div className="text-6xl font-display font-bold text-foreground mb-2 pt-4"><Counter from={0} to={30} duration={2} />+</div>
+                  <div className="text-sm text-primary uppercase tracking-widest font-bold">Clients</div>
+                </div>
               </div>
             </div>
           </motion.div>
