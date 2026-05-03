@@ -1,23 +1,83 @@
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+
+function Counter({ from, to, duration = 2 }: { from: number, to: number, duration?: number }) {
+  const [count, setCount] = useState(from);
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true });
+
+  useEffect(() => {
+    if (inView) {
+      let start = null;
+      const step = (timestamp: number) => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / (duration * 1000), 1);
+        setCount(Math.floor(progress * (to - from) + from));
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        }
+      };
+      window.requestAnimationFrame(step);
+    }
+  }, [inView, from, to, duration]);
+
+  return <span ref={ref}>{count}</span>;
+}
 
 export function About() {
+  const skillChips = [
+    { label: "React", top: "10%", left: "-5%" },
+    { label: "TypeScript", top: "20%", right: "-10%" },
+    { label: "Node.js", bottom: "25%", left: "-15%" },
+    { label: "UI/UX", bottom: "10%", right: "-5%" },
+    { label: "WebGL", top: "-5%", left: "40%" },
+  ];
+
   return (
     <section id="about" className="py-32 bg-card relative overflow-hidden">
-      <div className="container mx-auto px-6 max-w-6xl relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      {/* Large ambient glows */}
+      <div className="absolute top-[-200px] left-[-200px] w-[600px] h-[600px] bg-primary/20 blur-[150px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-[-200px] right-[-200px] w-[600px] h-[600px] bg-accent/15 blur-[150px] rounded-full pointer-events-none" />
+
+      <div className="container mx-auto px-6 max-w-7xl relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
+            className="relative"
           >
-            <div className="aspect-square rounded-[40px] overflow-hidden relative max-w-md mx-auto lg:mx-0 border border-white/10 p-2 bg-background/50 backdrop-blur">
-              <div className="w-full h-full rounded-[32px] overflow-hidden">
+            <div className="aspect-square rounded-[40px] overflow-hidden relative max-w-[450px] mx-auto lg:mx-0 p-3">
+              {/* Rotating conic gradient border */}
+              <div className="absolute inset-0 rounded-[40px] animate-[spin-slow_10s_linear_infinite]" style={{
+                background: 'conic-gradient(from 0deg, #8B5CF6, #F59E0B, #EC4899, #8B5CF6)'
+              }} />
+              
+              <div className="absolute inset-1 bg-background rounded-[36px]" />
+              
+              <div className="relative w-full h-full rounded-[32px] overflow-hidden bg-background">
                 <img 
                   src="/avatar.png" 
                   alt="Professional Avatar" 
-                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                  className="w-full h-full object-cover grayscale mix-blend-luminosity opacity-80 hover:grayscale-0 hover:mix-blend-normal hover:opacity-100 transition-all duration-700"
                 />
               </div>
+            </div>
+
+            {/* Floating Skill Chips (Desktop) */}
+            <div className="hidden md:block absolute inset-0 pointer-events-none">
+              {skillChips.map((chip, i) => (
+                <motion.div
+                  key={chip.label}
+                  className="absolute bg-background/80 backdrop-blur-md border border-white/10 text-foreground px-4 py-2 rounded-full text-sm font-medium shadow-xl whitespace-nowrap"
+                  style={{ top: chip.top, bottom: chip.bottom, left: chip.left, right: chip.right }}
+                  animate={{ y: [0, -10, 0] }}
+                  transition={{ duration: 3 + i, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  {chip.label}
+                </motion.div>
+              ))}
             </div>
           </motion.div>
           
@@ -25,29 +85,28 @@ export function About() {
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="space-y-8"
+            className="space-y-10"
           >
             <div>
-              <h2 className="text-4xl md:text-5xl font-bold mb-4">The Engineer</h2>
-              <div className="w-20 h-1 bg-primary" />
+              <h2 className="text-4xl md:text-6xl font-bold mb-6 section-heading-accent">The Engineer</h2>
             </div>
             
-            <p className="text-xl text-muted-foreground font-light leading-relaxed">
-              I am a multidisciplinary engineer and designer specializing in high-performance digital products. My approach merges rigorous software architecture with aerospace-inspired aesthetics to create applications that don't just function—they perform.
+            <p className="text-xl md:text-2xl text-muted-foreground font-light leading-relaxed">
+              I am a multidisciplinary engineer and designer specializing in high-performance digital products. My approach merges rigorous software architecture with aerospace-inspired aesthetics to create applications that don't just function—<span className="text-primary font-medium">they perform.</span>
             </p>
             
-            <div className="grid grid-cols-3 gap-6 pt-8 border-t border-white/5">
+            <div className="grid grid-cols-3 gap-8 pt-10 border-t border-white/5">
               <div>
-                <div className="text-4xl font-display font-bold text-foreground mb-1">5+</div>
-                <div className="text-sm text-primary uppercase tracking-wider font-semibold">Years Exp</div>
+                <div className="text-5xl lg:text-6xl font-display font-bold text-foreground mb-2"><Counter from={0} to={5} duration={1.5} />+</div>
+                <div className="text-sm text-primary uppercase tracking-widest font-bold">Years Exp</div>
               </div>
               <div>
-                <div className="text-4xl font-display font-bold text-foreground mb-1">50+</div>
-                <div className="text-sm text-primary uppercase tracking-wider font-semibold">Projects</div>
+                <div className="text-5xl lg:text-6xl font-display font-bold text-foreground mb-2"><Counter from={0} to={50} duration={2} />+</div>
+                <div className="text-sm text-primary uppercase tracking-widest font-bold">Projects</div>
               </div>
               <div>
-                <div className="text-4xl font-display font-bold text-foreground mb-1">30+</div>
-                <div className="text-sm text-primary uppercase tracking-wider font-semibold">Clients</div>
+                <div className="text-5xl lg:text-6xl font-display font-bold text-foreground mb-2"><Counter from={0} to={30} duration={2} />+</div>
+                <div className="text-sm text-primary uppercase tracking-widest font-bold">Clients</div>
               </div>
             </div>
           </motion.div>

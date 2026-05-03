@@ -13,11 +13,44 @@ import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
+import { useEffect } from "react";
+import { motion, useMotionValue, useSpring } from "framer-motion";
+
 const queryClient = new QueryClient();
+
+function CursorSpotlight() {
+  const mouseX = useMotionValue(-1000);
+  const mouseY = useMotionValue(-1000);
+
+  const springConfig = { damping: 25, stiffness: 200, mass: 0.5 };
+  const cursorX = useSpring(mouseX, springConfig);
+  const cursorY = useSpring(mouseY, springConfig);
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      mouseX.set(e.clientX - 200);
+      mouseY.set(e.clientY - 200);
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, [mouseX, mouseY]);
+
+  return (
+    <motion.div
+      className="pointer-events-none fixed z-[100] w-[400px] h-[400px] rounded-full mix-blend-screen"
+      style={{
+        background: "radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%)",
+        x: cursorX,
+        y: cursorY,
+      }}
+    />
+  );
+}
 
 function Portfolio() {
   return (
-    <div className="min-h-screen w-full bg-background text-foreground dark selection:bg-primary selection:text-white">
+    <div className="min-h-screen w-full bg-background text-foreground dark selection:bg-primary selection:text-white relative overflow-x-hidden">
+      <CursorSpotlight />
       <Nav />
       <main>
         <Hero />
