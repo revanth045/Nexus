@@ -69,13 +69,13 @@ export function Nav({ triggerFlash }: { triggerFlash?: () => void }) {
           className="text-2xl font-display font-bold tracking-tighter text-foreground flex items-center gap-3 group relative z-50"
           onClick={() => triggerFlash?.()}
         >
-          <motion.div 
-            className="w-10 h-10 rounded-full bg-gradient-to-tr from-primary via-[#EC4899] to-accent flex items-center justify-center shadow-[0_0_15px_rgba(139,92,246,0.4)]"
+          <motion.img
+            src="/favicon.png"
+            alt="NEXUS logo"
+            className="w-10 h-10 rounded-full shadow-[0_0_15px_rgba(139,92,246,0.4)]"
             whileHover={{ rotate: 180, scale: 1.1 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-          >
-            <div className="w-4 h-4 bg-background rounded-full" />
-          </motion.div>
+          />
           NEXUS
         </a>
         
